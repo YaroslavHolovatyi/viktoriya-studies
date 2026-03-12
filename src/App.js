@@ -1,25 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+import Main from "./components/normal/Main/Main";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Button from "./components/reactive/Button/Button";
+import Section from "./components/normal/Section/Section";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+	return (
+		<>
+			<BrowserRouter>
+				<nav>
+					<Button src="/" buttonText="Main" />
+					<Button src="/all-animal" buttonText="All Animals" />
+				</nav>
+				<Routes>
+					<Route path="/" element={<Main />} />
+					<Route path="/all-animal" element={<Section />} />
+				</Routes>
+			</BrowserRouter>
+		</>
+	);
 }
 
 export default App;
